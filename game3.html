@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game 3 — اختر الصحيح</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Tahoma,Arial; margin:24px; line-height:1.6}
+    .card{max-width:720px; margin:auto; border:1px solid #ddd; border-radius:16px; padding:18px}
+    .list{display:grid; gap:10px; margin-top:12px}
+    label{border:1px solid #ddd; border-radius:12px; padding:10px 12px; display:flex; gap:10px; align-items:center}
+    .msg{margin-top:12px; font-weight:600}
+    .code{margin-top:14px; padding:12px; border-radius:12px; background:#f6f6f6; display:none}
+    button{margin-top:12px; border:1px solid #ccc; padding:10px 14px; border-radius:12px; background:#fff; cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎁 لعبة 3: اختر 4 خيارات صحيحة</h2>
+    <p>اختر فقط العناصر التي تعتبر “قواعد واضحة” في بيئة عمل محترفة:</p>
+
+    <div class="list" id="list">
+      <!-- سنملأها بالـ JS -->
+    </div>
+
+    <button id="checkBtn">تحقق</button>
+    <div class="msg" id="msg"></div>
+
+    <div class="code" id="codeBox">
+      ✅ ممتاز! <br/>
+      <b>رمز لعبة 3 هو: <span>7251</span></b>
+    </div>
+  </div>
+
+  <script>
+    // خليها بسيطة: 4 إجابات صحيحة فقط
+    const items = [
+      {t:"الالتزام بالوقت", ok:true},
+      {t:"مشاركة كلمات المرور بين الزملاء", ok:false},
+      {t:"التحدث باحترام مع الجميع", ok:true},
+      {t:"ترك الجهاز مفتوح بدون قفل", ok:false},
+      {t:"توثيق المشاكل المهمة بإيجاز", ok:true},
+      {t:"فتح روابط مجهولة بدون تحقق", ok:false},
+      {t:"طلب توضيح عند عدم الفهم", ok:true},
+      {t:"إهمال ملاحظات السلامة", ok:false},
+    ];
+
+    const list = document.getElementById("list");
+    const msg = document.getElementById("msg");
+    const codeBox = document.getElementById("codeBox");
+    const checkBtn = document.getElementById("checkBtn");
+
+    items.forEach((x,i)=>{
+      const id = "c"+i;
+      const lab = document.createElement("label");
+      lab.innerHTML = `<input type="checkbox" id="${id}"><span>${x.t}</span>`;
+      list.appendChild(lab);
+    });
+
+    checkBtn.onclick = ()=>{
+      const chosen = items.map((x,i)=>({ok:x.ok, checked:document.getElementById("c"+i).checked}));
+      const wrong = chosen.some(x => x.checked !== x.ok);
+
+      if(!wrong){
+        msg.textContent = "🎉 إجاباتك صحيحة!";
+        codeBox.style.display = "block";
+      } else {
+        msg.textContent = "❌ في خطأ… اختَر فقط 4 عناصر صحيحة.";
+        codeBox.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
